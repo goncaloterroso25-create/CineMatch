@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMatch - Watchlist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,28,500;1,28,500&amp;family=DM+Sans:wght@400;600&amp;display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/api.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body data-page="watchlist" class="flex min-h-screen flex-col">
+    <header class="site-header">
+        <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 px-4 py-3 sm:px-6" aria-label="Navegação principal">
+            <a href="index.html" class="brand">Cine<span class="brand-strong">Match</span></a>
+            <ul class="flex gap-6">
+                <li><a href="index.html" class="nav-link">Descobrir</a></li>
+                <li><a href="quiz.html" class="nav-link">CineQuiz</a></li>
+                <li><a href="watchlist.html" class="nav-link" aria-current="page">Watchlist</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
+        <div class="lg:grid lg:grid-cols-2 lg:items-end lg:gap-12">
+            <h1 class="page-title">A tua <em>lista.</em></h1>
+            <p class="page-intro mt-4 lg:mt-0">Procura um filme pelo título e guarda-o para ver mais tarde.</p>
+        </div>
+
+        <section class="mt-8" aria-labelledby="search-title">
+            <div class="panel grid gap-4 p-4 sm:p-6 lg:grid-cols-3 lg:gap-8">
+                <div>
+                    <h2 id="search-title" class="section-title">Procurar filmes</h2>
+                    <p class="form-note mt-2">A pesquisa será ligada numa próxima fase.</p>
+                </div>
+                <form id="movie-search-form" class="lg:col-span-2">
+                    <label for="movie-search" class="field-label">Título do filme</label>
+                    <div class="flex flex-col gap-4 sm:flex-row">
+                        <input type="search" id="movie-search" name="movie-search" class="field sm:flex-1" autocomplete="off" required>
+                        <button type="submit" id="movie-search-button" class="button" disabled>Pesquisar</button>
+                    </div>
+                </form>
+            </div>
+            <p id="search-status" class="status-message mt-4" aria-live="polite">Os resultados da pesquisa vão aparecer aqui.</p>
+            <ul id="search-results" class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"></ul>
+        </section>
+
+        <section class="divided mt-8 pt-8" aria-labelledby="watchlist-title">
+            <h2 id="watchlist-title" class="section-title">Filmes guardados</h2>
+            <p id="watchlist-status" class="status-message mt-2" aria-live="polite">Ainda não tens filmes guardados.</p>
+            <ul id="watchlist-list" class="mt-6 grid gap-4 lg:grid-cols-2"></ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="mx-auto max-w-6xl px-4 py-6 sm:px-6">CineMatch: projeto académico de Gonçalo Terroso e Guilherme Pereira. FMAD, DTAM, 2026/2027.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMatch - CineQuiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,28,500;1,28,500&amp;family=DM+Sans:wght@400;600&amp;display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/api.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body data-page="quiz" class="flex min-h-screen flex-col">
+    <header class="site-header">
+        <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 px-4 py-3 sm:px-6" aria-label="Navegação principal">
+            <a href="index.html" class="brand">Cine<span class="brand-strong">Match</span></a>
+            <ul class="flex gap-6">
+                <li><a href="index.html" class="nav-link">Descobrir</a></li>
+                <li><a href="quiz.html" class="nav-link" aria-current="page">CineQuiz</a></li>
+                <li><a href="watchlist.html" class="nav-link">Watchlist</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
+        <div class="lg:grid lg:grid-cols-2 lg:items-end lg:gap-12">
+            <h1 class="page-title">Adivinha o <em>filme.</em></h1>
+            <p class="page-intro mt-4 lg:mt-0">Lê as pistas e escreve o título. O cartaz só aparece depois de responderes.</p>
+        </div>
+
+        <div class="mt-8 grid gap-8 lg:grid-cols-2 lg:gap-12">
+            <section class="lg:py-6" aria-labelledby="clues-title">
+                <h2 id="clues-title" class="section-title">Pistas</h2>
+                <dl id="quiz-clues" class="credits mt-4">
+                    <dt>Género e ano</dt>
+                    <dd id="clue-genre-year">Por revelar</dd>
+                    <dt>Realização</dt>
+                    <dd id="clue-director">Por revelar</dd>
+                    <dt>Elenco</dt>
+                    <dd id="clue-actors">Por revelar</dd>
+                </dl>
+            </section>
+
+            <section class="panel p-4 sm:p-6" aria-labelledby="answer-title">
+                <h2 id="answer-title" class="section-title">A tua resposta</h2>
+                <form id="quiz-form" class="mt-4">
+                    <label for="quiz-answer" class="field-label">Título do filme</label>
+                    <div class="flex flex-col gap-4 sm:flex-row">
+                        <input type="text" id="quiz-answer" name="quiz-answer" class="field sm:flex-1" autocomplete="off" required>
+                        <button type="submit" id="quiz-submit" class="button" disabled>Confirmar resposta</button>
+                    </div>
+                </form>
+                <!-- O cartaz do filme vai ocupar o lugar do ponto de interrogação depois da resposta. -->
+                <div class="mt-6 flex items-center gap-4 sm:gap-6">
+                    <div class="poster-frame" aria-hidden="true">?</div>
+                    <p id="quiz-feedback" class="status-message" aria-live="polite">O resultado da tua resposta vai aparecer aqui.</p>
+                </div>
+                <div class="mt-6 flex flex-wrap items-center gap-4">
+                    <button type="button" id="next-movie-btn" class="button button-secondary" disabled>Próximo filme</button>
+                    <p class="form-note">O jogo será ligado numa próxima fase.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p class="mx-auto max-w-6xl px-4 py-6 sm:px-6">CineMatch: projeto académico de Gonçalo Terroso e Guilherme Pereira. FMAD, DTAM, 2026/2027.</p>
+    </footer>
+</body>
+</html>
