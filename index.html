@@ -4,8 +4,99 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CineMatch - Encontra o teu novo filme favorito</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,28,500;1,28,500&amp;family=DM+Sans:wght@400;600&amp;display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/api.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/main.js" defer></script>
 </head>
-<body>
-    
+<body data-page="recommendations" class="flex min-h-screen flex-col">
+    <header class="site-header">
+        <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 px-4 py-3 sm:px-6" aria-label="Navegação principal">
+            <a href="index.html" class="brand">Cine<span class="brand-strong">Match</span></a>
+            <ul class="flex gap-6">
+                <li><a href="index.html" class="nav-link" aria-current="page">Descobrir</a></li>
+                <li><a href="quiz.html" class="nav-link">CineQuiz</a></li>
+                <li><a href="watchlist.html" class="nav-link">Watchlist</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
+        <div class="lg:grid lg:grid-cols-2 lg:items-end lg:gap-12">
+            <h1 class="page-title">Encontra o teu <em class="block">próximo filme.</em></h1>
+            <p class="page-intro mt-4 lg:mt-0">Diz-nos o que te apetece ver. Deixa em «Qualquer» o que te for indiferente.</p>
+        </div>
+
+        <form id="preferences-form" class="panel mt-8 p-4 sm:p-6">
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <!-- Os valores dos géneros estão em inglês porque é assim que a OMDb os devolve. -->
+                <div>
+                    <label for="genre" class="field-label">Género</label>
+                    <select id="genre" name="genre" class="field">
+                        <option value="">Qualquer</option>
+                        <option value="Action">Ação</option>
+                        <option value="Animation">Animação</option>
+                        <option value="Adventure">Aventura</option>
+                        <option value="Comedy">Comédia</option>
+                        <option value="Crime">Crime</option>
+                        <option value="Drama">Drama</option>
+                        <option value="Fantasy">Fantasia</option>
+                        <option value="Sci-Fi">Ficção científica</option>
+                        <option value="Romance">Romance</option>
+                        <option value="Horror">Terror</option>
+                        <option value="Thriller">Thriller</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="decade" class="field-label">Década</label>
+                    <select id="decade" name="decade" class="field">
+                        <option value="">Qualquer</option>
+                        <option value="2020">Anos 2020</option>
+                        <option value="2010">Anos 2010</option>
+                        <option value="2000">Anos 2000</option>
+                        <option value="1990">Anos 90</option>
+                        <option value="1980">Anos 80</option>
+                        <option value="older">Antes de 1980</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="duration" class="field-label">Duração</label>
+                    <select id="duration" name="duration" class="field">
+                        <option value="">Qualquer</option>
+                        <option value="short">Até 90 minutos</option>
+                        <option value="medium">De 91 a 120 minutos</option>
+                        <option value="long">Mais de 120 minutos</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="min-rating" class="field-label">Classificação IMDb mínima</label>
+                    <select id="min-rating" name="min-rating" class="field">
+                        <option value="">Qualquer</option>
+                        <option value="5">5 ou mais</option>
+                        <option value="6">6 ou mais</option>
+                        <option value="7">7 ou mais</option>
+                        <option value="8">8 ou mais</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center gap-4">
+                <button type="submit" id="recommend-button" class="button" disabled>Encontrar filmes</button>
+                <p class="form-note">As recomendações serão ligadas numa próxima fase.</p>
+            </div>
+        </form>
+
+        <section class="mt-10" aria-labelledby="recommendations-title">
+            <h2 id="recommendations-title" class="section-title">Recomendações</h2>
+            <p id="recommendations-status" class="status-message mt-2" aria-live="polite">Ainda não há recomendações. Os filmes sugeridos vão aparecer aqui.</p>
+            <ul id="recommendations-list" class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"></ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="mx-auto max-w-6xl px-4 py-6 sm:px-6">CineMatch: projeto académico de Gonçalo Terroso e Guilherme Pereira. FMAD, DTAM, 2026/2027.</p>
+    </footer>
 </body>
 </html>

@@ -1,0 +1,241 @@
+/*
+   CineMatch - identidade visual
+   O Tailwind trata das grelhas, dos espaçamentos e da responsividade (no HTML).
+   Este ficheiro trata das cores, da tipografia e dos componentes que se repetem.
+*/
+
+/* 1. Cores e fontes do projeto */
+:root {
+    --background: #101114;
+    --surface: #1B1D22;
+    --border: #343640;
+    --border-field: #6C707B;
+    --text: #F5F5F2;
+    --text-secondary: #B7BAC2;
+    --accent: #FF614F;
+
+    /*
+       Para mudar uma fonte: trocar o nome aqui e no <link> do Google Fonts das três páginas.
+       Os nomes seguintes são usados se a fonte não carregar (por exemplo, sem internet).
+    */
+    --font-display: "Bodoni Moda", Georgia, serif;
+    --font-body: "DM Sans", system-ui, sans-serif;
+
+    /* Faz o browser desenhar as listas de opções e as barras em versão escura. */
+    color-scheme: dark;
+}
+
+/* 2. Base */
+body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: var(--font-body);
+}
+
+/* Contorno visível para quem navega com o teclado. */
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* 3. Cabeçalho, navegação e rodapé */
+.site-header {
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    padding: 8px 0;
+    font-size: 1.375rem;
+    letter-spacing: -0.03em;
+}
+
+/* As duas palavras da marca distinguem-se pelo peso da letra, não pela cor. */
+.brand-strong {
+    font-weight: 600;
+}
+
+.nav-link {
+    display: block;
+    padding: 10px 0;
+    border-bottom: 2px solid transparent;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.nav-link:hover {
+    color: var(--text);
+}
+
+/* A página atual é identificada pelo atributo aria-current do HTML. */
+.nav-link[aria-current="page"] {
+    border-bottom-color: var(--accent);
+    color: var(--text);
+}
+
+.site-footer {
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+/* 4. Títulos e textos */
+.page-title {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+}
+
+.page-intro {
+    max-width: 40ch;
+    color: var(--text-secondary);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+
+    /* Equilibra as linhas, para não deixar uma palavra sozinha na última. */
+    text-wrap: balance;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+/* 5. Superfícies e mensagens */
+
+/* O painel marca as zonas onde o utilizador faz alguma coisa: preferências, resposta e pesquisa. */
+.panel {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+/* Linha que separa os filmes guardados dos resultados da pesquisa. */
+.divided {
+    border-top: 1px solid var(--border);
+}
+
+.status-message {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* 6. Formulários */
+.field-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.field {
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 12px;
+    background-color: var(--background);
+    border: 1px solid var(--border-field);
+    border-radius: 6px;
+    color: var(--text);
+}
+
+.field:hover {
+    border-color: var(--text);
+}
+
+.form-note {
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+}
+
+/* 7. Botões */
+.button {
+    min-height: 48px;
+    padding: 8px 24px;
+    background-color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    color: var(--background);
+    font-weight: 600;
+}
+
+.button:hover {
+    background-color: var(--text);
+    border-color: var(--text);
+}
+
+.button-secondary {
+    background-color: transparent;
+    border-color: var(--text-secondary);
+    color: var(--text);
+}
+
+.button-secondary:hover {
+    color: var(--background);
+}
+
+/* Fica depois dos outros estados para que um botão desativado não reaja ao rato. */
+.button:disabled {
+    background-color: var(--border);
+    border-color: var(--border);
+    color: var(--text-secondary);
+    cursor: not-allowed;
+}
+
+/* 8. CineQuiz */
+
+/* Pistas em duas colunas: o nome da pista à esquerda e o valor à direita. */
+.credits {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+}
+
+.credits dt,
+.credits dd {
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+}
+
+.credits dt {
+    color: var(--text-secondary);
+}
+
+.credits dd {
+    font-weight: 600;
+}
+
+/* Lugar do cartaz, na proporção 2:3 habitual, vazio até o jogo ser ligado. */
+.poster-frame {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 7rem;
+    aspect-ratio: 2 / 3;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-style: italic;
+}
+
+/* 9. Ecrãs maiores (os mesmos limites do "sm:" e do "xl:" do Tailwind) */
+@media (min-width: 640px) {
+    .page-title {
+        font-size: 3.5rem;
+    }
+
+    .credits {
+        grid-template-columns: 10rem 1fr;
+        font-size: 1.0625rem;
+    }
+}
+
+@media (min-width: 1280px) {
+    .page-title {
+        font-size: 4.25rem;
+    }
+}
